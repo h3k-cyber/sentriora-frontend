@@ -1,5 +1,3 @@
-declare const API_BASE: string
-
 export async function submitRequestAccess(data: {
   fullName: string
   email: string
@@ -9,6 +7,9 @@ export async function submitRequestAccess(data: {
   useCase: string
   description: string
 }): Promise<{ id: string; status: string; createdAt: string }> {
+  // Use the worker URL provided by agnal sir
+  const API_BASE = 'https://sentriora-back.agnalxavierdas4.workers.dev'
+
   const response = await fetch(`${API_BASE}/api/request-access`, {
     method: 'POST',
     headers: {
@@ -32,6 +33,8 @@ export async function submitEnquiry(data: {
   company?: string
   message: string
 }): Promise<{ id: string; status: string; messageCount: number }> {
+  const API_BASE = 'https://sentriora-back.agnalxavierdas4.workers.dev'
+
   const response = await fetch(`${API_BASE}/api/enquiries`, {
     method: 'POST',
     headers: {

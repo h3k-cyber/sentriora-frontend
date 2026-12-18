@@ -26,7 +26,7 @@ export async function submitRequestAccess(data: {
     organization: data.company,
     role: data.role,
     reason: data.description,
-    status: 'pending',  // correct enum value for beta_requests table
+    status: 'pending',
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString()
   }

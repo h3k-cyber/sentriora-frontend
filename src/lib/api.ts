@@ -1,8 +1,4 @@
-const isVercel = typeof window !== 'undefined' && window.location.hostname.includes('vercel.app');
-
-const API_BASE = isVercel
-  ? 'https://sentriora-back.agnalxavierdas4.workers.dev'  // Fallback for Vercel
-  : 'https://sentriora-back.agnalxavierdas4.workers.dev'; // Production
+const API_BASE = 'https://sentriora-back.agnalxavierdas4.workers.dev'
 
 // Generate proper UUID v4
 function generateUUID() {
@@ -20,17 +16,18 @@ export async function submitRequestAccess(data: {
   teamSize: string
   useCase: string
   description: string
-}): Promise<{ id: string; status: string; createdAt: string }> {
+}) {
   const uuid = generateUUID()
 
   const record = {
     id: uuid,
+    // Map to exact database column names
     full_name: data.fullName,
     email: data.email,
     organization: data.company,
     role: data.role,
     reason: data.description,
-    status: 'pending',
+    status: 'pending',  // correct enum value for beta_requests table
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString()
   }
@@ -58,12 +55,11 @@ export async function submitEnquiry(data: {
   company?: string
   message: string
 }): Promise<{ id: string; status: string; messageCount: number }> {
-  const API_BASE = isVercel
-    ? 'https://sentriora-back.agnalxavierdas4.workers.dev'
-    : 'https://sentriora-back.agnalxavierdas4.workers.dev'
+  const API_BASE = 'https://sentriora-back.agnalxavierdas4.workers.dev'
 
   const record = {
     id: generateUUID(),
+    // Map to exact database column names
     full_name: data.fullName,
     email: data.email,
     organization: data.company || '',

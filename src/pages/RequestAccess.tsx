@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Shield, Mail, User, Building2, Briefcase, ArrowRight, CheckCircle, AlertCircle, Link } from 'lucide-react'
+import { submitRequestAccess } from '../lib/api'
 
 const useCases = [
   { value: 'bug-bounty', label: 'Bug Bounty & Vulnerability Research' },
@@ -55,12 +56,11 @@ export default function RequestAccess() {
     setErrorMessage('')
 
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1500))
+      await submitRequestAccess(formData)
       setStatus('success')
-    } catch {
+    } catch (err) {
       setStatus('error')
-      setErrorMessage('Something went wrong. Please try again or contact us directly.')
+      setErrorMessage(err instanceof Error ? err.message : 'Something went wrong. Please try again or contact us directly.')
     }
   }
 
@@ -80,9 +80,6 @@ export default function RequestAccess() {
           <h2 className="heading-3 mb-3">Request Submitted</h2>
           <p className="body mb-8">
             Thank you for your interest in METIS. Our team will review your request and respond within 2–3 business days.
-          </p>
-          <p className="body-sm text-sentriora-muted">
-            Check your email for a confirmation. If you don't see it, check your spam folder.
           </p>
         </div>
       </div>

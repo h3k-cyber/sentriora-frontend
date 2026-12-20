@@ -87,9 +87,7 @@ export default function RequestAccess() {
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const target = e.currentTarget as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    if (!target || !target.name) return
-    const { name, value } = target
+    const { name, value } = e.target
     setFormData(prev => ({ ...prev, [name]: value }))
     if (errors[name]) setErrors(prev => ({ ...prev, [name]: '' }))
   }
@@ -147,7 +145,7 @@ export default function RequestAccess() {
                   id="fullName"
                   name="fullName"
                   value={formData.fullName}
-                  onChange={(e) => handleChange(e.target)}
+                  onChange={handleChange}
                   className="input"
                   placeholder="Jane Smith"
                   disabled={status === 'submitting'}
@@ -162,7 +160,7 @@ export default function RequestAccess() {
                   id="email"
                   name="email"
                   value={formData.email}
-                  onChange={(e) => handleChange(e.target)}
+                  onChange={handleChange}
                   className="input"
                   placeholder="jane@company.com"
                   disabled={status === 'submitting'}
@@ -179,7 +177,7 @@ export default function RequestAccess() {
                   id="company"
                   name="company"
                   value={formData.company}
-                  onChange={(e) => handleChange(e.target)}
+                  onChange={handleChange}
                   className="input"
                   placeholder="Acme Security"
                   disabled={status === 'submitting'}
@@ -194,7 +192,7 @@ export default function RequestAccess() {
                   id="role"
                   name="role"
                   value={formData.role}
-                  onChange={(e) => handleChange(e.target)}
+                  onChange={handleChange}
                   className="input"
                   placeholder="Senior Security Engineer"
                   disabled={status === 'submitting'}
@@ -210,7 +208,7 @@ export default function RequestAccess() {
                   id="teamSize"
                   name="teamSize"
                   value={formData.teamSize}
-                  onChange={(e) => handleChange(e.target)}
+                  onChange={handleChange}
                   className={`input ${errors.teamSize ? 'border-red-500 focus:ring-red-500' : ''}`}
                   disabled={status === 'submitting'}
                 >
@@ -228,7 +226,7 @@ export default function RequestAccess() {
                   id="useCase"
                   name="useCase"
                   value={formData.useCase}
-                  onChange={(e) => handleChange(e.target)}
+                  onChange={handleChange}
                   className={`input ${errors.useCase ? 'border-red-500 focus:ring-red-500' : ''}`}
                   disabled={status === 'submitting'}
                 >
@@ -247,7 +245,7 @@ export default function RequestAccess() {
                 id="description"
                 name="description"
                 value={formData.description}
-                onChange={(e) => handleChange(e.target)}
+                onChange={handleChange}
                 rows={5}
                 className={`input ${errors.description ? 'border-red-500 focus:ring-red-500' : ''}`}
                 placeholder="Tell us about your security program, current tooling, what you're looking to achieve with METIS, and any specific requirements..."

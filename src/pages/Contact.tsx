@@ -29,7 +29,7 @@ export default function Contact() {
     if (!formData.email.trim()) newErrors.email = 'Email is required'
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) newErrors.email = 'Invalid email format'
     if (!formData.message.trim()) newErrors.message = 'Message is required'
-    else if (formData.message.trim().length < 20) newErrors.message = 'Please provide at least 20 characters'
+    // Aligned with backend: min 1 character (was 20)
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
   }
@@ -207,7 +207,7 @@ export default function Contact() {
                   </div>
 
                   <div>
-                    <label htmlFor="message" className="label">Message (min 20 characters)</label>
+                    <label htmlFor="message" className="label">Message</label>
                     <textarea
                       id="message"
                       name="message"
@@ -220,7 +220,7 @@ export default function Contact() {
                     />
                     {errors.message && <p className="mt-1 text-sm text-red-400">{errors.message}</p>}
                     <p className="mt-1 text-xs text-sentriora-muted">
-                      {formData.message.length}/2000 characters
+                      {formData.message.length}/5000 characters
                     </p>
                   </div>
 
